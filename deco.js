@@ -1,7 +1,6 @@
 'use strict'
 const items = [
   ['trailer','Reel','After Hours','district0','Leave the PI’s office in a flying cab. Follow Detective through four districts, question a passerby and meet the robot behind the bar. Hear the original jazz score along the way.'],
-  ['night-shift','Reel','The Night Shift','night-shift','Hail a skycab in Meridian Square, hear the porter’s warning at Pier Nine and meet the bartender at the Brass Rail. Listen for three different synth voices over “Skycab Nocturne” and “Brass Rail.”'],
   ['robots','Cast','Robots in 360°','robots','Meet the night shift. Look for the cab driver’s winged cap, the Pier Nine porter’s chevron plates and the Brass Rail bartender’s polished lapels. The silent turntable loops every nine seconds.'],
   ['office','World','The PI’s office','office','Every investigation starts here. File cabinets flank a rain-streaked window. A typewriter, rotary phone and shaded lamp sit on the curved desk. Return by skycab to compare field notes at the wall board.','detail','window'],
   ['detective','Cast','Detective','tailoring','A black suit, a fedora and a tan trench coat. The coat reads as pale gray under the streetlights so you can pick out Detective against the wet paving.','zoom1'],
@@ -17,11 +16,7 @@ const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'
 let current=items[0], group='All', shown=items, picture=0
 const film=$('film')
-const movies=new Map([
-  ['trailer',[film,$('poster'),'Trailer · 0:32','Gameplay trailer']],
-  ['night-shift',[$('shiftFilm'),$('shiftPoster'),'Trailer 2 · 0:34','Trailer 2']],
-  ['robots',[$('turntable'),$('spin'),'Cast · Video · 0:09','Cast · 0:09']]
-])
+const turntable=$('turntable')
 function play(video,button){
   button.hidden=true
   video.hidden=false
@@ -35,7 +30,7 @@ function updateCounter(item){
 }
 function filter(){
   const needle=$('query').value.trim().toLowerCase()
-  shown=items.filter(i=>(group==='All'||group===i.group) && [i.title,i.group,i.text,i.id,'0.1.0',i.group==='Reel'?'gameplay video trailer':i.id==='robots'?'video preview synth voices':'',i.id==='night-shift'?'robot cab driver bartender trailer 2':''].join(' ').toLowerCase().includes(needle))
+  shown=items.filter(i=>(group==='All'||group===i.group) && [i.title,i.group,i.text,i.id,'0.1.0',i.id==='trailer'?'gameplay video':i.id==='robots'?'video preview synth voices':''].join(' ').toLowerCase().includes(needle))
   $('total').textContent=shown.length+' '+(shown.length===1?'entry':'entries')
   updateCounter(current)
   $('entries').replaceChildren()
@@ -43,7 +38,7 @@ function filter(){
     const a=document.createElement('a')
     a.href='#'+item.id
     a.className='entry'
-    const meta=movies.get(item.id)?.[2]??item.group+' · '+item.pictures.length+' stills'
+    const meta=item.id==='trailer'?'Trailer · 0:32':item.id==='robots'?'Cast · Video · 0:09':item.group+' · '+item.pictures.length+' stills'
     a.innerHTML='<img alt="" src="'+path(item.cover)+'"><span><span class="meta">'+meta+'</span><strong>'+item.title+'</strong></span><svg><use href="#next"/></svg>'
     if(item===current)a.setAttribute('aria-current','true')
     a.onclick=ev=>{
@@ -72,21 +67,22 @@ for(const name of ['All','World','Cast','Gameplay']){
 }
 $('query').oninput=filter
 function select(item,n){
-  for(const [id,[video,poster]] of movies){
+  for(const video of [film,turntable]){
     video.pause()
     if(current!==item && video.readyState)video.currentTime=0
     video.hidden=true
-    poster.hidden=id!==item.id
   }
   current=item
   picture=Math.max(0,Math.min(n||0,item.pictures.length-1))
-  const robots=item.id==='robots'||item.id==='night-shift'
-  const [video,,,label]=movies.get(item.id)??[]
-  if(video&&video.preload==='none'){
-    video.preload='metadata'
-    video.load()
+  const trailer=item.id==='trailer'
+  const robots=item.id==='robots'
+  const video=trailer?film:robots?turntable:null
+  $('poster').hidden=!trailer
+  $('spin').hidden=!robots
+  if(robots&&turntable.preload==='none'){
+    turntable.preload='metadata'
+    turntable.load()
   }
-  $('nextFilm').hidden=item.id!=='trailer'
   $('hear').hidden=robots
   $('hearCast').hidden=!robots
   $('openimage').hidden=!!video
@@ -97,7 +93,7 @@ function select(item,n){
     $('openimage').href=url
   }
   $('headline').textContent=item.title
-  $('label').textContent=label??item.group+' / Stills'
+  $('label').textContent=trailer?'Gameplay trailer':robots?'Cast · 0:09':item.group+' / Stills'
   $('summary').textContent=item.text
   $('original').href=url
   $('original').firstElementChild.textContent=video?'Open video':'Open full image'
@@ -130,7 +126,8 @@ function render(){
   }
   if(section==='journal')select(items.find(i=>i.id===key)||items[0],parseInt(num,10)-1)
   else{
-    for(const [video] of movies.values())video.pause()
+    film.pause()
+    turntable.pause()
     document.title=({case:'Case board',about:'About',listening:'Soundtrack'})[section]+' — Deco'
     if(key==='voices')$('voicePanel').scrollIntoView({block:'center'})
   }
@@ -146,7 +143,8 @@ function step(dir){
 }
 $('previous').onclick=()=>step(-1)
 $('following').onclick=()=>step(1)
-for(const [video,poster] of movies.values())poster.onclick=()=>play(video,poster)
+$('poster').onclick=()=>play(film,$('poster'))
+$('spin').onclick=()=>play(turntable,$('spin'))
 $('jumpVoices').onclick=$('hearCast').onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return
   e.preventDefault()
@@ -158,7 +156,7 @@ $('watch').onclick=e=>{
   play(film,$('poster'))
   window.scrollTo(0,0)
 }
-for(const a of document.querySelectorAll('nav a,.brand,#about a,#hear,#theme,#seeCast,.shiftLink')){
+for(const a of document.querySelectorAll('nav a,.brand,#about a,#hear,#theme,#seeCast')){
   a.onclick=e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return
     e.preventDefault()
