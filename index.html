@@ -14,9 +14,9 @@
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css?v=2">
-<script src="sound.js" defer></script>
-<script src="deco.js?v=2" defer></script>
+<link rel="stylesheet" href="screen.css?v=3">
+<script src="sound.js?v=3" defer></script>
+<script src="deco.js?v=3" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -54,6 +54,11 @@
    <div class="frame" id="viewer">
     <video id="film" playsinline preload="metadata" poster="media/district0.png" aria-label="Deco gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
     <button type="button" id="poster" hidden aria-label="Play the 32-second trailer with sound"><img src="media/district0.png" alt="The Detective beneath the clock in Meridian Square"><span><svg><use href="#play"/></svg>Play trailer <small>00:32</small></span></button>
+    <video hidden id="turntable" playsinline muted loop controls preload="none" poster="media/robots.png" src="media/robots.mp4" aria-label="Silent 360° view of the cab driver, porter and bartender"></video>
+    <button hidden id="spin" type="button" aria-label="Play the nine-second robot rotation">
+     <img src="media/robots.png" alt="The cab driver, pier porter and bartender on three Art Deco plinths">
+     <span class="bright"><svg><use href="#play"/></svg>Play 360°</span>
+    </button>
     <a id="openimage" target="_blank" rel="noopener" hidden><img id="still" alt=""></a>
    </div>
    <div class="feature-info">
@@ -69,6 +74,7 @@
     <div class="links">
      <a id="original" href="media/deco.mp4" target="_blank" rel="noopener"><span>Open video</span><svg><use href="#out"/></svg></a>
      <a href="#soundtrack" id="hear"><svg><use href="#play"/></svg>Listen to OST</a>
+     <a href="#voices" id="hearCast" hidden><svg><use href="#play"/></svg>Hear the robots</a>
      <button id="share"><svg><use href="#link"/></svg><span>Copy link</span></button>
     </div>
    </div>
@@ -123,8 +129,9 @@
     <h2 id="voiceHeading">Dialogue chirps</h2>
     <button id="compare" class="bright"><svg><use href="#play"/></svg><span>Play all</span></button>
    </div>
-   <p class="copy">One human, three robots. Each says “Meridian Square. One way?”</p>
+   <p class="copy">One human, three synth voices. Each says “Meridian Square. One way?”</p>
    <div id="voices"></div>
+   <div class="links"><a href="#robots" id="seeCast"><svg><use href="#play"/></svg>See the robots in 360° · 0:09</a></div>
    <audio id="sample" preload="none"></audio>
   </section>
   <p id="audioError" role="alert"></p>

@@ -15,9 +15,9 @@ const soundtrack=(()=>{
   const end=399.872875
   const cast=[
     ['Detective','Human','detective'],
-    ['Cab driver','Meter pips','cab'],
-    ['Porter','Motor pulse','porter'],
-    ['Bartender','Glass chime','bartender']
+    ['Cab driver','Pulse glide','cab'],
+    ['Porter','Saw bass','porter'],
+    ['Bartender','Silky FM','bartender']
   ]
   // Peak levels from the five mastered cuts in playback order.
   const peaks=[
@@ -133,7 +133,7 @@ const soundtrack=(()=>{
     if(speaker===null)resume=!music.paused
     music.pause()
     speaker=index
-    voice.src='media/audio/'+(index==='all'?'dialogue.mp3':cast[index][2]+'.wav')
+    voice.src='media/audio/'+(index==='all'?'dialogue.mp3':cast[index][2]+'.wav')+'?v=3'
     showVoices()
     play(voice)
   }
@@ -143,7 +143,7 @@ const soundtrack=(()=>{
   compare.onclick=()=>sample('all')
   cast.forEach(([name,style,id],i)=>{
     const b=document.createElement('button')
-    b.innerHTML='<img src="media/audio/'+id+'.png" alt="" width="60" height="60">'+
+    b.innerHTML='<img src="media/audio/'+id+'.png?v=3" alt="" width="60" height="60">'+
       '<span>'+name+'<small>'+style+'</small></span>'+icon('play')
     b.onclick=()=>sample(i)
     voices.push(b)

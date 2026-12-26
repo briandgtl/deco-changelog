@@ -1,6 +1,7 @@
 'use strict'
 const items = [
   ['trailer','Reel','After Hours','district0','Leave the PI’s office in a flying cab. Follow Detective through four districts, question a passerby and meet the robot behind the bar. Hear the original jazz score along the way.'],
+  ['robots','Cast','Robots in 360°','robots','Meet the night shift. Look for the cab driver’s winged cap, the Pier Nine porter’s chevron plates and the Brass Rail bartender’s polished lapels. The silent turntable loops every nine seconds.'],
   ['office','World','The PI’s office','office','Every investigation starts here. File cabinets flank a rain-streaked window. A typewriter, rotary phone and shaded lamp sit on the curved desk. Return by skycab to compare field notes at the wall board.','detail','window'],
   ['detective','Cast','Detective','tailoring','A black suit, a fedora and a tan trench coat. The coat reads as pale gray under the streetlights so you can pick out Detective against the wet paving.','zoom1'],
   ['square','World','Meridian Square','zoom2','The diner and the Rialto share a corner beneath the clock. White neon reflects in the rain. Watch the second hand as the cabs go by.','start'],
@@ -15,11 +16,12 @@ const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'
 let current=items[0], group='All', shown=items, picture=0
 const film=$('film')
-function play(){
-  $('poster').hidden=true
-  film.hidden=false
-  if(film.ended)film.currentTime=0
-  film.play().catch(()=>{ /* Native controls remain available. */ })
+const turntable=$('turntable')
+function play(video,button){
+  button.hidden=true
+  video.hidden=false
+  if(video.ended)video.currentTime=0
+  video.play().catch(()=>{ /* Native controls remain available. */ })
 }
 function updateCounter(item){
   const sequence=shown.includes(item)&&shown.length>1?shown:items
@@ -28,7 +30,7 @@ function updateCounter(item){
 }
 function filter(){
   const needle=$('query').value.trim().toLowerCase()
-  shown=items.filter(i=>(group==='All'||group===i.group) && [i.title,i.group,i.text,i.id,'0.1.0',i.id==='trailer'?'gameplay video':''].join(' ').toLowerCase().includes(needle))
+  shown=items.filter(i=>(group==='All'||group===i.group) && [i.title,i.group,i.text,i.id,'0.1.0',i.id==='trailer'?'gameplay video':i.id==='robots'?'video preview synth voices':''].join(' ').toLowerCase().includes(needle))
   $('total').textContent=shown.length+' '+(shown.length===1?'entry':'entries')
   updateCounter(current)
   $('entries').replaceChildren()
@@ -36,7 +38,8 @@ function filter(){
     const a=document.createElement('a')
     a.href='#'+item.id
     a.className='entry'
-    a.innerHTML='<img alt="" src="'+path(item.cover)+'"><span><span class="meta">'+(item.id==='trailer'?'Trailer · 0:32':item.group+' · '+item.pictures.length+' stills')+'</span><strong>'+item.title+'</strong></span><svg><use href="#next"/></svg>'
+    const meta=item.id==='trailer'?'Trailer · 0:32':item.id==='robots'?'Cast · Video · 0:09':item.group+' · '+item.pictures.length+' stills'
+    a.innerHTML='<img alt="" src="'+path(item.cover)+'"><span><span class="meta">'+meta+'</span><strong>'+item.title+'</strong></span><svg><use href="#next"/></svg>'
     if(item===current)a.setAttribute('aria-current','true')
     a.onclick=ev=>{
       if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return
@@ -64,25 +67,36 @@ for(const name of ['All','World','Cast','Gameplay']){
 }
 $('query').oninput=filter
 function select(item,n){
-  film.pause()
-  if(current!==item && film.readyState)film.currentTime=0
+  for(const video of [film,turntable]){
+    video.pause()
+    if(current!==item && video.readyState)video.currentTime=0
+    video.hidden=true
+  }
   current=item
   picture=Math.max(0,Math.min(n||0,item.pictures.length-1))
   const trailer=item.id==='trailer'
-  film.hidden=true
+  const robots=item.id==='robots'
+  const video=trailer?film:robots?turntable:null
   $('poster').hidden=!trailer
-  $('openimage').hidden=trailer
-  const url=trailer?'media/deco.mp4':path(item.pictures[picture])
-  if(!trailer){
+  $('spin').hidden=!robots
+  if(robots&&turntable.preload==='none'){
+    turntable.preload='metadata'
+    turntable.load()
+  }
+  $('hear').hidden=robots
+  $('hearCast').hidden=!robots
+  $('openimage').hidden=!!video
+  const url=video?video.getAttribute('src'):path(item.pictures[picture])
+  if(!video){
     $('still').src=url
     $('still').alt=item.title+' · '+item.pictures[picture]
     $('openimage').href=url
   }
   $('headline').textContent=item.title
-  $('label').textContent=trailer?'Gameplay trailer':item.group+' / Stills'
+  $('label').textContent=trailer?'Gameplay trailer':robots?'Cast · 0:09':item.group+' / Stills'
   $('summary').textContent=item.text
   $('original').href=url
-  $('original').firstElementChild.textContent=trailer?'Open video':'Open full image'
+  $('original').firstElementChild.textContent=video?'Open video':'Open full image'
   updateCounter(item)
   document.title=item.title+' — Deco · DGTL Studios'
   document.querySelectorAll('.entry').forEach(el=>{
@@ -113,6 +127,7 @@ function render(){
   if(section==='journal')select(items.find(i=>i.id===key)||items[0],parseInt(num,10)-1)
   else{
     film.pause()
+    turntable.pause()
     document.title=({case:'Case board',about:'About',listening:'Soundtrack'})[section]+' — Deco'
     if(key==='voices')$('voicePanel').scrollIntoView({block:'center'})
   }
@@ -128,8 +143,9 @@ function step(dir){
 }
 $('previous').onclick=()=>step(-1)
 $('following').onclick=()=>step(1)
-$('poster').onclick=play
-$('jumpVoices').onclick=e=>{
+$('poster').onclick=()=>play(film,$('poster'))
+$('spin').onclick=()=>play(turntable,$('spin'))
+$('jumpVoices').onclick=$('hearCast').onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return
   e.preventDefault()
   navigate('voices')
@@ -137,10 +153,10 @@ $('jumpVoices').onclick=e=>{
 $('watch').onclick=e=>{
   e.preventDefault()
   navigate('trailer')
-  play()
+  play(film,$('poster'))
   window.scrollTo(0,0)
 }
-for(const a of document.querySelectorAll('nav a,.brand,#about a,#hear,#theme')){
+for(const a of document.querySelectorAll('nav a,.brand,#about a,#hear,#theme,#seeCast')){
   a.onclick=e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return
     e.preventDefault()
