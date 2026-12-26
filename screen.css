@@ -19,12 +19,12 @@ nav a{height:100%;display:flex;align-items:center;position:relative;font-size:15
 nav a:hover,nav a[aria-current],.links>*:hover{color:white}
 nav a[aria-current]:after{content:"";width:100%;height:2px;background:white;bottom:0;position:absolute;left:0}
 nav a[aria-current]:before{content:"";width:8px;height:8px;transform:rotate(45deg);position:absolute;bottom:-3px;background:white;left:calc(50% - 4px)}
-.bright,#poster span{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:43px;background:#eee;color:#090909;font-size:14px;font-weight:650;padding:0 20px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
-.bright:focus-visible,#poster:focus-visible span{box-shadow:inset 0 0 0 4px #888}
-.bright:hover,#poster:hover span{background:#fff}
+.bright,:is(#poster,#shiftPoster) span{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:43px;background:#eee;color:#090909;font-size:14px;font-weight:650;padding:0 20px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.bright:focus-visible,:is(#poster,#shiftPoster):focus-visible span{box-shadow:inset 0 0 0 4px #888}
+.bright:hover,:is(#poster,#shiftPoster):hover span{background:#fff}
 #watch{margin-left:auto}
 #watch svg{width:15px}
-.ribbon,footer,.cap,.total,.lead small,.meta,.stepper span,#poster small{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.115em}
+.ribbon,footer,.cap,.total,.lead small,.meta,.stepper span,:is(#poster,#shiftPoster) small{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.115em}
 .ribbon,footer{justify-content:space-between;color:#bebebe}
 .ribbon{gap:22px;height:77px}
 .ribbon>span{gap:14px}
@@ -34,12 +34,12 @@ nav a[aria-current]:before{content:"";width:8px;height:8px;transform:rotate(45de
 .ornament svg,footer svg{width:60px;height:24px;color:#aaa}
 .split{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(330px,1fr);gap:clamp(26px,3vw,52px);align-items:start}
 .frame{aspect-ratio:16/9;background:#050505;position:relative;outline:1px solid #4d4d4d;overflow:hidden}
-.frame img,.frame video,#openimage,#poster{width:100%;height:100%;object-fit:contain;display:block}
+.frame img,.frame video,#openimage,:is(#poster,#shiftPoster){width:100%;height:100%;object-fit:contain;display:block}
 .frame img{image-rendering:pixelated}
-#poster{position:absolute;inset:0}
-#poster:after{content:"";position:absolute;inset:64% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
-#poster span{position:absolute;bottom:6%;left:4%;gap:12px;z-index:2;min-height:48px}
-#poster small{color:#434343;border-left:1px solid #aaa;padding-left:12px;letter-spacing:.04em}
+:is(#poster,#shiftPoster){position:absolute;inset:0}
+:is(#poster,#shiftPoster):after{content:"";position:absolute;inset:64% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+:is(#poster,#shiftPoster) span{position:absolute;bottom:6%;left:4%;gap:12px;z-index:2;min-height:48px}
+:is(#poster,#shiftPoster) small{color:#434343;border-left:1px solid #aaa;padding-left:12px;letter-spacing:.04em}
 #spin{position:absolute;inset:0;width:100%;height:100%}
 #spin span{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);box-shadow:0 0 0 4px #000;white-space:nowrap}
 #spin:hover span,#spin:focus-visible span{background:white;box-shadow:inset 0 0 0 3px #888}
@@ -105,7 +105,7 @@ footer.wrap{margin:54px auto 0;border-top:1px solid var(--rule);padding:22px 0 3
  .entries{max-height:none;overflow:visible}.entry{grid-template-columns:110px 1fr 18px;gap:15px}.entry strong{font-size:16px}
  .filters{gap:6px}.filters button{font-size:14px;padding:9px 12px}.find input{font-size:16px}
  .feature-info{padding-top:22px}.stepper{gap:8px}.stepper button{padding:6px}.stepper span,.cap{font-size:11px}
- #poster span{min-height:38px;font-size:13px;padding:0 13px;gap:7px}#poster small{font-size:11px}
+ :is(#poster,#shiftPoster) span{min-height:38px;font-size:13px;padding:0 13px;gap:7px}:is(#poster,#shiftPoster) small{font-size:11px}
  .links{margin-top:12px}.copy{font-size:16px}h1{margin-top:15px}
  .library,.file{border-top:1px solid var(--rule);padding-top:25px}
  footer.wrap{font-size:10px;margin-top:32px}footer svg{width:40px}
