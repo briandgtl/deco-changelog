@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>Deco — Game Changelog · DGTL Studios</title>
-<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the gameplay reel, browse Deco’s release notes and try a deduction at the case board.">
+<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the trailer, hear Deco’s jazz soundtrack and robot voices, or try a deduction at the case board.">
 <meta property="og:title" content="Deco · After Hours">
 <meta property="og:description" content="A midnight shift in the city. Watch the 32-second gameplay reel and try a case at the detective’s desk.">
 <meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png">
@@ -14,12 +14,16 @@
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css">
-<script src="deco.js" defer></script>
+<link rel="stylesheet" href="screen.css?v=2">
+<script src="sound.js" defer></script>
+<script src="deco.js?v=2" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M4 5l12 7-12 7zM17 5h2v14h-2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></symbol>
@@ -32,6 +36,7 @@
   <a href="#trailer" class="brand" aria-label="Deco home"><img src="media/title.png" alt="Deco" width="1920" height="1080"></a>
   <nav aria-label="Main navigation">
    <a href="#trailer" id="lognav" aria-current="page">Changelog</a>
+   <a href="#soundtrack" id="soundnav">Soundtrack</a>
    <a href="#case" id="casenav">Case board</a>
    <a href="#about" id="aboutnav">About</a>
   </nav>
@@ -63,6 +68,7 @@
     <p id="summary" class="copy">Leave the PI’s office in a flying cab. Follow Detective through four districts, question a passerby and meet the robot behind the bar.</p>
     <div class="links">
      <a id="original" href="media/deco.mp4" target="_blank" rel="noopener"><span>Open video</span><svg><use href="#out"/></svg></a>
+     <a href="#soundtrack" id="hear"><svg><use href="#play"/></svg>Listen to OST</a>
      <button id="share"><svg><use href="#link"/></svg><span>Copy link</span></button>
     </div>
    </div>
@@ -74,6 +80,54 @@
    <div id="entries" class="entries" aria-label="Preview list"></div>
    <noscript>Play the trailer above. Enable JavaScript to explore the gallery and case board.</noscript>
   </aside>
+ </section>
+ <section id="listening" hidden aria-label="Original soundtrack and dialogue">
+  <div class="ribbon">
+   <span><b class="spark"></b>Soundtrack</span>
+   <div class="ornament"><svg><use href="#wings"/></svg></div>
+   <a href="#voices" id="jumpVoices">Robot voices <svg><use href="#next"/></svg></a>
+  </div>
+  <div class="album">
+   <article class="player">
+    <div class="sleeve">
+     <img id="cover" src="media/office.png" alt="">
+     <div class="sleeve-text" aria-live="polite">
+      <p class="cap" id="setting">01 · PI’s office</p>
+      <h1 id="song">Behind the Blinds</h1>
+     </div>
+    </div>
+    <audio id="album" preload="none" src="media/audio/deco-ost.mp3"></audio>
+    <div class="transport">
+     <button id="rewind" aria-label="Previous track"><svg><use href="#skip"/></svg></button>
+     <button id="toggle" aria-label="Play soundtrack"><svg><use href="#play"/></svg></button>
+     <button id="forward" aria-label="Next track"><svg><use href="#skip"/></svg></button>
+     <span id="elapsed">0:00</span>
+     <div class="timeline">
+      <div class="bars" aria-hidden="true"></div>
+      <input id="seek" type="range" value="0" min="0" max="110.2" step="0.1" aria-label="Position in track">
+     </div>
+     <span id="length">1:50</span>
+    </div>
+   </article>
+   <aside class="record" aria-label="Track list">
+    <div class="row"><h2>Original score</h2><span class="total">06:40</span></div>
+    <div id="tracks"></div>
+    <div class="links">
+     <a href="media/audio/deco-ost.mp3" download="Deco OST.mp3"><svg><use href="#download"/></svg>Full album · MP3</a>
+     <a href="#trailer" id="theme">After Hours · Trailer <svg><use href="#next"/></svg></a>
+    </div>
+   </aside>
+  </div>
+  <section id="voicePanel" aria-labelledby="voiceHeading">
+   <div class="row">
+    <h2 id="voiceHeading">Dialogue chirps</h2>
+    <button id="compare" class="bright"><svg><use href="#play"/></svg><span>Play all</span></button>
+   </div>
+   <p class="copy">One human, three robots. Each says “Meridian Square. One way?”</p>
+   <div id="voices"></div>
+   <audio id="sample" preload="none"></audio>
+  </section>
+  <p id="audioError" role="alert"></p>
  </section>
  <section id="case" hidden class="split secondary" aria-label="Interactive practice file">
   <div>

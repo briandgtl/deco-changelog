@@ -102,8 +102,10 @@ function navigate(route){
 }
 function render(){
   const [key,num]=location.hash.substring(1).split('/')
-  const section=['case','about'].includes(key)?key:'journal'
-  for(const [id,nav] of [['case','casenav'],['journal','lognav'],['about','aboutnav']]){
+  const section=['soundtrack','voices'].includes(key)?'listening':(['case','about'].includes(key)?key:'journal')
+  $('release').hidden=section==='listening'
+  if(section!=='listening')soundtrack.stop()
+  for(const [id,nav] of [['case','casenav'],['journal','lognav'],['about','aboutnav'],['listening','soundnav']]){
     $(id).hidden=section!==id
     if(section===id)$(nav).setAttribute('aria-current','page')
     else $(nav).removeAttribute('aria-current')
@@ -111,7 +113,8 @@ function render(){
   if(section==='journal')select(items.find(i=>i.id===key)||items[0],parseInt(num,10)-1)
   else{
     film.pause()
-    document.title=(section==='case'?'Case board':'About')+' — Deco'
+    document.title=({case:'Case board',about:'About',listening:'Soundtrack'})[section]+' — Deco'
+    if(key==='voices')$('voicePanel').scrollIntoView({block:'center'})
   }
 }
 function step(dir){
@@ -126,13 +129,18 @@ function step(dir){
 $('previous').onclick=()=>step(-1)
 $('following').onclick=()=>step(1)
 $('poster').onclick=play
+$('jumpVoices').onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return
+  e.preventDefault()
+  navigate('voices')
+}
 $('watch').onclick=e=>{
   e.preventDefault()
   navigate('trailer')
   play()
   window.scrollTo(0,0)
 }
-for(const a of document.querySelectorAll('nav a,.brand,#about a')){
+for(const a of document.querySelectorAll('nav a,.brand,#about a,#hear,#theme')){
   a.onclick=e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return
     e.preventDefault()
