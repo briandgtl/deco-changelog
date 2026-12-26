@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Deco — Game Changelog · DGTL Studios</title>
+<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the gameplay reel, browse Deco’s release notes and try a deduction at the case board.">
+<meta property="og:title" content="Deco · After Hours">
+<meta property="og:description" content="A midnight shift in the city. Watch the 32-second gameplay reel and try a case at the detective’s desk.">
+<meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+<script src="deco.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="wings" viewBox="0 0 72 26"><path d="M0 8h24m-19 5h15m-10 5h13m49-10H48m19 5H52m10 5H49M36 2l11 11-11 11-11-11z"/><path fill="currentColor" d="M36 10l3 3-3 3-3-3z"/></symbol>
+</svg>
+<header>
+ <div class="wrap mast">
+  <a href="#trailer" class="brand" aria-label="Deco home"><img src="media/title.png" alt="Deco" width="1920" height="1080"></a>
+  <nav aria-label="Main navigation">
+   <a href="#trailer" id="lognav" aria-current="page">Changelog</a>
+   <a href="#case" id="casenav">Case board</a>
+   <a href="#about" id="aboutnav">About</a>
+  </nav>
+  <a href="#trailer" id="watch" class="bright"><svg><use href="#play"/></svg>Watch trailer</a>
+ </div>
+</header>
+<main class="wrap">
+ <div id="release" class="ribbon">
+  <span><b class="spark"></b> Version 0.1.0</span>
+  <div class="ornament"><svg><use href="#wings"/></svg></div>
+  <time datetime="2026-12-26">26 Dec 2026</time>
+ </div>
+ <section id="journal" class="split" aria-label="Game changelog">
+  <article class="feature">
+   <div class="frame" id="viewer">
+    <video id="film" playsinline preload="metadata" poster="media/district0.png" aria-label="Deco gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
+    <button type="button" id="poster" hidden aria-label="Play the 32-second trailer with sound"><img src="media/district0.png" alt="The Detective beneath the clock in Meridian Square"><span><svg><use href="#play"/></svg>Play trailer <small>00:32</small></span></button>
+    <a id="openimage" target="_blank" rel="noopener" hidden><img id="still" alt=""></a>
+   </div>
+   <div class="feature-info">
+    <div class="row"><p class="cap" id="label">Gameplay trailer</p>
+     <div class="stepper">
+      <button id="previous" aria-label="Previous preview"><svg><use href="#back"/></svg></button>
+      <span id="counter"></span>
+      <button id="following" aria-label="Next preview"><svg><use href="#next"/></svg></button>
+     </div>
+    </div>
+    <h1 id="headline">After Hours</h1>
+    <p id="summary" class="copy">Leave the PI’s office in a flying cab. Follow Detective through four districts, question a passerby and meet the robot behind the bar.</p>
+    <div class="links">
+     <a id="original" href="media/deco.mp4" target="_blank" rel="noopener"><span>Open video</span><svg><use href="#out"/></svg></a>
+     <button id="share"><svg><use href="#link"/></svg><span>Copy link</span></button>
+    </div>
+   </div>
+  </article>
+  <aside class="library" aria-label="Release history">
+   <div class="row"><h2>History</h2><span class="total" id="total"></span></div>
+   <label class="find"><svg><use href="#search-icon"/></svg><input id="query" type="search" placeholder="Search changes" aria-label="Search changes"></label>
+   <div class="filters" aria-label="Filter previews" role="group"></div>
+   <div id="entries" class="entries" aria-label="Preview list"></div>
+   <noscript>Play the trailer above. Enable JavaScript to explore the gallery and case board.</noscript>
+  </aside>
+ </section>
+ <section id="case" hidden class="split secondary" aria-label="Interactive practice file">
+  <div>
+   <div class="frame"><img id="scene" src="media/office.png" alt="The office and its case board"></div>
+   <div class="feature-info"><p class="cap" id="place">PI’s office</p><h1>The Meridian clock</h1>
+   <p class="copy">The clock is in the frame. Can you use its hands to tell when the photograph was taken?</p></div>
+  </div>
+  <article class="file">
+   <div class="row"><h2>Case board</h2><span class="total" id="progress">0 / 2 notes</span></div>
+   <p class="copy">Visit both leads, then compare your notes.</p>
+   <button class="lead" id="square"><span>01</span><span>Inspect the clock<small>Meridian Square</small></span><svg><use href="#next"/></svg></button>
+   <p id="clocknote" hidden class="note">Two skycabs passed. The second hand never moved.</p>
+   <button class="lead" id="papers"><span>02</span><span>Compare photographs<small>Press Row</small></span><svg><use href="#next"/></svg></button>
+   <p id="pressnote" hidden class="note">The Gazette took two shots an hour apart. The hands match exactly.</p>
+   <div id="deduce" hidden>
+    <h3>Can you trust the clock?</h3>
+    <button id="yes" class="choice">Yes, the dial gives the time.</button>
+    <button id="no" class="choice">No, the clock has stopped.</button>
+   </div>
+   <p id="result" aria-live="polite"></p>
+   <button id="reset" class="quiet" hidden>Start again</button>
+  </article>
+ </section>
+ <section id="about" hidden class="split secondary" aria-label="About Deco">
+  <div class="frame"><img src="media/title.png" alt="Deco — Private Investigations"></div>
+  <article class="file">
+   <p class="cap">DGTL Studios · In development</p>
+   <h2>About Deco</h2>
+   <p class="copy">It’s always midnight. Skycabs pass the windows of a private investigator’s office. Down at the Brass Rail, a mechanical bartender keeps the glasses cold.</p>
+   <p class="copy">Deco is an isometric detective game built with DGTL. Ride between districts, talk to people and robots, and bring your findings back to the office.</p>
+   <p class="copy">This first build includes an optional practice case. Story missions are still in development. You can try the deduction here using scenes from the game.</p>
+   <a href="#case" class="bright">Open the case board <svg><use href="#next"/></svg></a>
+  </article>
+ </section>
+</main>
+<footer class="wrap"><span>DGTL Studios</span><svg><use href="#wings"/></svg><span>Deco · 0.1.0</span></footer>
+</body>
+</html>
