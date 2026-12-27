@@ -15,7 +15,7 @@ const archive = [
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
 const trailer2='dressed-to-the-nines'
-const movieVersions={'smoking-motion':2,[trailer2]:4}
+const movieVersions={'smoking-motion':2,[trailer2]:5}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   [trailer2]:[trailer2],
