@@ -14,14 +14,12 @@ const archive = [
 ].map(([id,group,title,cover,text,...extra])=>({id,group,title,cover,text,pictures:[cover,...extra]}))
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
-const trailer2='dressed-to-the-nines'
-const trailer3='bone-dry-score'
-const trailerLabels={trailer:'Trailer 1',[trailer2]:'Trailer 2',[trailer3]:'Trailer 3'}
-const movieVersions={'smoking-motion':2,[trailer2]:6}
+const trailerLabels=Object.fromEntries([...document.querySelectorAll('.trailers a')].map(link=>[link.hash.slice(1),link.textContent.trim()]))
+const movieVersions={'smoking-motion':2,'dressed-to-the-nines':6,'bone-dry':2}
+const trailerTimes={'dressed-to-the-nines':'1:00','bone-dry':'1:00'}
+const captionVersions={'dressed-to-the-nines':3,'bone-dry':2}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
-  [trailer3]:['bone-dry'],
-  [trailer2]:[trailer2],
   'smoking-motion':['lighting','size','plume','flick'],
   'silver-case':['silver-case','lapel','filter'],
   detective:['detective','fitted','crosswind'],
@@ -31,20 +29,22 @@ const media = {
   'service-robots':['service','cab-study','porter-study','bar-study']
 }
 const videos = {
-  [trailer3]:['bone-dry','1:15','bone-dry.vtt'],
-  [trailer2]:[trailer2,'1:00',trailer2+'.vtt?v=3'],
   'smoking-motion':['smoking-motion','0:19'],
   trailer:['deco','0:32'], robots:['rotation','0:09'], chrome:['robots','0:09'],
   detective:['detective','0:13'], smoking:['cigarette','0:13'],
   'street-robots':['street','0:26'], 'service-robots':['service','0:17']
 }
 function withViews(note,stills,comparisonId=note.id){
+  // Trailers have one playable view. Old numbered links also land on the film.
+  if(note.media==='trailer'||Object.hasOwn(trailerLabels,note.id)){
+    const cover=note.film||note.id
+    return {...note,media:'trailer',cover,pictures:[cover],views:{}}
+  }
   const pictures=[...stills]
   const views={}
   if(pictures.length)views.preview=0
   if(['pair','both'].includes(note.media)){
-    // Lead with the latest cut and wordmark. Keep the trailer's existing /2 link on After.
-    const sides=['terrace-cut','pixel-wordmark','deco-noire',trailer2].includes(comparisonId)?['after','before']:['before','after']
+    const sides=['pixel-wordmark','deco-noire'].includes(comparisonId)?['after','before']:['before','after']
     for(const side of sides){
       views[side]=pictures.length
       pictures.push('compare/'+comparisonId+'-'+side)
@@ -64,13 +64,20 @@ const items=[...patches,...archive.map(item=>{
   if(!['chrome','robots'].includes(item.id))return item
   return withViews({...item,media:'pair'},item.pictures,item.id==='robots'?'service-robots':'chrome')
 })]
-const clip=item=>Object.hasOwn(videos,item.id)?videos[item.id]:null
+function clip(item){
+  if(item.media==='trailer'){
+    const name=item.cover,version=captionVersions[name]
+    return [name,trailerTimes[name]||'',name+'.vtt'+(version?'?v='+version:'')]
+  }
+  return Object.hasOwn(videos,item.id)?videos[item.id]:null
+}
+const isTrailer=item=>item.media==='trailer'||item.id==='trailer'
 const comparisons=$('comparison')
 for(const button of comparisons.children){
   button.onclick=()=>{
     const index=current.views[button.dataset.view]
     navigate(current.id+(index?'/'+(index+1):''))
-    if(button.dataset.view==='movie'||(trailerLabels[current.id] && button.dataset.view==='preview'))play(preview,$('previewPlay'))
+    if(button.dataset.view==='movie')play(preview,$('previewPlay'))
   }
 }
 let current=items[0], group='All', shown=items, picture=0
@@ -92,7 +99,7 @@ function updateCounter(item){
 }
 function filter(){
   const needle=$('query').value.trim().toLowerCase()
-  shown=items.filter(i=>(group==='All'||group===i.group||(group==='Reel'&&trailerLabels[i.id])) &&
+  shown=items.filter(i=>(group==='All'||group===i.group||(group==='Reel'&&isTrailer(i)&&i.id!=='terrace-cut')) &&
     [i.title,i.group,i.text,i.id,i.date||'0.1.0',clip(i)?'video preview':'',trailerLabels[i.id]?'gameplay '+trailerLabels[i.id]:''].join(' ').toLowerCase().includes(needle))
   $('total').textContent=shown.length+' '+(shown.length===1?'entry':'entries')
   updateCounter(current)
@@ -102,7 +109,7 @@ function filter(){
     a.href='#'+item.id
     a.className='entry'
     const movie=clip(item)
-    const meta=trailerLabels[item.id]?trailerLabels[item.id]+' · '+movie[1] :
+    const meta=isTrailer(item)?[trailerLabels[item.id]||'Trailer',movie[1]].filter(Boolean).join(' · ') :
       item.views?.movie!==undefined ? item.group+' · Before & after' :
       movie ? item.group+' · Video · '+movie[1] :
       item.group+' · '+(item.pictures.length===1?'Update':item.pictures.length+' stills')
@@ -149,7 +156,6 @@ function select(item,n){
   comparisons.hidden=item.views?.before===undefined && item.views?.movie===undefined
   for(const button of comparisons.children){
     const index=item.views?.[button.dataset.view]
-    if(button.dataset.view==='preview')button.textContent=trailerLabels[item.id]||'Preview'
     button.hidden=index===undefined
     button.setAttribute('aria-pressed',String(index===picture))
   }
@@ -175,7 +181,7 @@ function select(item,n){
     preview.loop=rotation
     preview.muted=rotation
     $('previewPlay').querySelector('img').src=path(item.cover)
-    $('playLabel').textContent=sideBySide?'Play comparison':rotation?'Play 360°':(trailerLabels[item.id]||item.id==='smoking-motion')?'Play with sound':'Play preview'
+    $('playLabel').textContent=sideBySide?'Play comparison':rotation?'Play 360°':(isTrailer(item)||item.id==='smoking-motion')?'Play with sound':'Play preview'
     $('runtime').hidden=!movie[1]
     $('runtime').textContent=movie[1]
   }
@@ -193,7 +199,7 @@ function select(item,n){
     $('openimage').href=url
   }
   $('headline').textContent=item.title
-  $('label').textContent=trailerLabels[item.id]&&movie?'Gameplay trailer':item.group+(movie?' · Video':item.pictures.length>1?' · Stills':' · Update')
+  $('label').textContent=isTrailer(item)&&movie?'Gameplay trailer':item.group+(movie?' · Video':item.pictures.length>1?' · Stills':' · Update')
   $('summary').textContent=item.text
   $('original').href=url
   $('original').firstElementChild.textContent=video?'Open video':'Open full image'
