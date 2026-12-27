@@ -16,6 +16,8 @@ const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
+  'smoking-motion':['lighting','size','plume','flick'],
+  'silver-case':['silver-case','lapel','filter'],
   detective:['detective','fitted','crosswind'],
   tailoring:['earlier','tailoring','zoom1'],
   smoking:['cigarette'],
@@ -23,6 +25,7 @@ const media = {
   'service-robots':['service','cab-study','porter-study','bar-study']
 }
 const videos = {
+  'smoking-motion':['smoking-motion','0:19'],
   trailer:['deco','0:32'], robots:['rotation','0:09'], chrome:['robots','0:09'],
   detective:['detective','0:13'], smoking:['cigarette','0:13'],
   'street-robots':['street','0:26'], 'service-robots':['service','0:17']
