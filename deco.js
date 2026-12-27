@@ -13,9 +13,9 @@ const archive = [
   ['art','Gameplay','Light, type and sound','title','The opening title and street signs share the geometry of Art Deco lettering. Dialogue uses pixel portraits and a custom bitmap alphabet in the lower third. You can adjust jazz, rain and neon flicker in the game.','menu']
 ].map(([id,group,title,cover,text,...extra])=>({id,group,title,cover,text,pictures:[cover,...extra]}))
 const $=id=>document.getElementById(id)
-const path=key=>'media/'+key+'.png'+(key==='title'?'?v=2':'')
+const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
 const trailer2='dressed-to-the-nines'
-const movieVersions={'smoking-motion':2,[trailer2]:3}
+const movieVersions={'smoking-motion':2,[trailer2]:4}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   [trailer2]:[trailer2],
@@ -40,7 +40,7 @@ function withViews(note,stills,comparisonId=note.id){
   if(pictures.length)views.preview=0
   if(['pair','both'].includes(note.media)){
     // Lead with the new wordmark. Keep the trailer's existing /2 link on After.
-    const sides=['deco-noire',trailer2].includes(comparisonId)?['after','before']:['before','after']
+    const sides=['pixel-wordmark','deco-noire',trailer2].includes(comparisonId)?['after','before']:['before','after']
     for(const side of sides){
       views[side]=pictures.length
       pictures.push('compare/'+comparisonId+'-'+side)
@@ -99,7 +99,7 @@ function filter(){
     a.className='entry'
     const movie=clip(item)
     const meta=item.id===trailer2?'Trailer 2 · '+movie[1] : item.id==='trailer'?'Trailer 1 · '+movie[1] :
-      item.views?.movie===0 || item.id==='deco-noire' ? item.group+' · Before & after' :
+      item.views?.movie!==undefined ? item.group+' · Before & after' :
       movie ? item.group+' · Video · '+movie[1] :
       item.group+' · '+(item.pictures.length===1?'Update':item.pictures.length+' stills')
     a.innerHTML='<img alt="" loading="lazy"><span><span class="meta"></span><strong></strong></span><svg><use href="#next"/></svg>'
@@ -161,7 +161,7 @@ function select(item,n){
       preview.replaceChildren()
       if(item.id===trailer2){
         const track=document.createElement('track')
-        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+trailer2+'.vtt'})
+        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+trailer2+'.vtt?v=2'})
         preview.append(track)
       }
       preview.poster=path(item.cover)

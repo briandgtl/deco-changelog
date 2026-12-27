@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#050505"/>
-  <path transform="rotate(-10 32 32)" fill="#f6f6f6" fill-rule="evenodd" d="M10 12h8q12 0 12 13v14q0 13-12 13h-8zm7 6v28h1q5 0 5-7V25q0-7-5-7zM35 52V10l12 21V12h7v42L42 33v19z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="3" fill="#050505"/>
+  <g shape-rendering="crispEdges">
+    <defs>
+      <path id="dn" fill-rule="evenodd" d="M3 8H6V7H11V8H13V10H14V15H15V21H16V25H14V27H10V28H6V22H5V16H4V11H3Z
+        M7 10H10V11H11V16H12V22H13V24H10V25H9V21H8V15H7Z
+        M16 5H17V7H19V9H21V11H23V13H24V9H23V5H26V4H27V10H28V16H29V24H28V22H26V20H24V18H22V16H21V20H22V25H18V19H17V12H16Z"/>
+    </defs>
+    <use href="#dn" transform="translate(1 2)" fill="#505050"/>
+    <use href="#dn" transform="translate(0 1)" fill="#acacac"/>
+    <use href="#dn" fill="#f6f6f6"/>
+  </g>
 </svg>
