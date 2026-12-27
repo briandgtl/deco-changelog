@@ -15,9 +15,9 @@ const archive = [
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
 const trailerLabels=Object.fromEntries([...document.querySelectorAll('.trailers a')].map(link=>[link.hash.slice(1),link.textContent.trim()]))
-const movieVersions={'smoking-motion':2,'dressed-to-the-nines':6,'bone-dry':2}
-const trailerTimes={'dressed-to-the-nines':'1:00','bone-dry':'1:00'}
-const captionVersions={'dressed-to-the-nines':3,'bone-dry':2}
+const movieVersions={'smoking-motion':2,'dressed-to-the-nines':6,'bone-dry':3}
+const trailerTimes={'dressed-to-the-nines':'1:00','bone-dry':'1:22'}
+const captionVersions={'dressed-to-the-nines':3,'bone-dry':3}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   'smoking-motion':['lighting','size','plume','flick'],
