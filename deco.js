@@ -15,7 +15,7 @@ const archive = [
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
 const trailer2='dressed-to-the-nines'
-const movieVersions={'smoking-motion':2,[trailer2]:5}
+const movieVersions={'smoking-motion':2,[trailer2]:6}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   [trailer2]:[trailer2],
@@ -39,8 +39,8 @@ function withViews(note,stills,comparisonId=note.id){
   const views={}
   if(pictures.length)views.preview=0
   if(['pair','both'].includes(note.media)){
-    // Lead with the new wordmark. Keep the trailer's existing /2 link on After.
-    const sides=['pixel-wordmark','deco-noire',trailer2].includes(comparisonId)?['after','before']:['before','after']
+    // Lead with the latest cut and wordmark. Keep the trailer's existing /2 link on After.
+    const sides=['terrace-cut','pixel-wordmark','deco-noire',trailer2].includes(comparisonId)?['after','before']:['before','after']
     for(const side of sides){
       views[side]=pictures.length
       pictures.push('compare/'+comparisonId+'-'+side)
@@ -161,7 +161,7 @@ function select(item,n){
       preview.replaceChildren()
       if(item.id===trailer2){
         const track=document.createElement('track')
-        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+trailer2+'.vtt?v=2'})
+        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+trailer2+'.vtt?v=3'})
         preview.append(track)
       }
       preview.poster=path(item.cover)
