@@ -13,7 +13,7 @@ const archive = [
   ['art','Gameplay','Light, type and sound','title','The opening title and street signs share the geometry of Art Deco lettering. Dialogue uses pixel portraits and a custom bitmap alphabet in the lower third. You can adjust jazz, rain and neon flicker in the game.','menu']
 ].map(([id,group,title,cover,text,...extra])=>({id,group,title,cover,text,pictures:[cover,...extra]}))
 const $=id=>document.getElementById(id)
-const path=key=>'media/'+key+'.png'
+const path=key=>'media/'+key+'.png'+(key==='title'?'?v=2':'')
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   'smoking-motion':['lighting','size','plume','flick'],
@@ -35,7 +35,9 @@ function withViews(note,stills,comparisonId=note.id){
   const views={}
   if(pictures.length)views.preview=0
   if(['pair','both'].includes(note.media)){
-    for(const side of ['before','after']){
+    // Show the new wordmark on the cover of the title announcement.
+    const sides=comparisonId==='deco-noire'?['after','before']:['before','after']
+    for(const side of sides){
       views[side]=pictures.length
       pictures.push('compare/'+comparisonId+'-'+side)
     }
@@ -92,7 +94,7 @@ function filter(){
     a.href='#'+item.id
     a.className='entry'
     const movie=clip(item)
-    const meta=item.views?.movie===0 ? item.group+' · Before & after' :
+    const meta=item.views?.movie===0 || item.id==='deco-noire' ? item.group+' · Before & after' :
       movie ? item.group+' · Video · '+movie[1] :
       item.group+' · '+(item.pictures.length===1?'Update':item.pictures.length+' stills')
     a.innerHTML='<img alt="" loading="lazy"><span><span class="meta"></span><strong></strong></span><svg><use href="#next"/></svg>'
@@ -179,7 +181,7 @@ function select(item,n){
   $('original').href=url
   $('original').firstElementChild.textContent=video?'Open video':'Open full image'
   updateCounter(item)
-  document.title=item.title+' — Deco · DGTL Studios'
+  document.title=item.title+' — Deco Noire · DGTL Studios'
   document.querySelectorAll('.entry').forEach(el=>{
     if(el.hash==='#'+item.id)el.setAttribute('aria-current','true')
     else el.removeAttribute('aria-current')
@@ -210,7 +212,7 @@ function render(){
   else{
     film.pause()
     preview.pause()
-    document.title=({case:'Case board',about:'About',listening:'Soundtrack'})[section]+' — Deco'
+    document.title=({case:'Case board',about:'About',listening:'Soundtrack'})[section]+' — Deco Noire'
     if(key==='voices')$('voicePanel').scrollIntoView({block:'center'})
   }
 }

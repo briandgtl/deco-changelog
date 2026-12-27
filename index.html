@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<title>Deco — Game Changelog · DGTL Studios</title>
-<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the trailer, hear Deco’s jazz soundtrack and robot voices, or try a deduction at the case board.">
-<meta property="og:title" content="Deco · Development journal">
-<meta property="og:description" content="See the latest changes in Deco, watch gameplay and try a case at the detective’s desk.">
-<meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png">
+<title>Deco Noire — Game Changelog · DGTL Studios</title>
+<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the trailer, hear Deco Noire’s jazz soundtrack and robot voices, or try a deduction at the case board.">
+<meta property="og:title" content="Deco Noire · Development journal">
+<meta property="og:description" content="See the latest changes in Deco Noire, watch gameplay and try a case at the detective’s desk.">
+<meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css?v=6">
+<link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css?v=7">
 <script src="sound.js?v=3" defer></script>
 <script type="application/json" id="patches">
 [
+  {
+    "id": "deco-noire",
+    "group": "World",
+    "date": "2026-12-26",
+    "title": "Deco Noire in lights",
+    "text": "DECO now sits above NOIRE on a rising diagonal. Look for the same bold lettering on the opening card, the Night Shift end card, the CASE FILE stamp and this site’s new logo. The office glass now reads PRIVATE INVESTIGATIONS, and the Rialto marquee has a new set of faceted letters. We adjusted the spacing to keep the title clear of the skyline and captions.",
+    "media": "both"
+  },
   {
     "id": "ashtray-flick",
     "group": "Gameplay",
@@ -188,7 +196,7 @@
   }
 ]
 </script>
-<script src="deco.js?v=6" defer></script>
+<script src="deco.js?v=7" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -205,7 +213,7 @@
 </svg>
 <header>
  <div class="wrap mast">
-  <a href="#latest" class="brand" aria-label="Deco home"><img src="media/title.png" alt="Deco" width="1920" height="1080"></a>
+  <a href="#latest" class="brand" aria-label="Deco Noire home"><img src="media/deco-noire.png" alt="Deco Noire" width="1640" height="800"></a>
   <nav aria-label="Main navigation">
    <a href="#latest" id="lognav" aria-current="page">Changelog</a>
    <a href="#soundtrack" id="soundnav">Soundtrack</a>
@@ -224,7 +232,7 @@
  <section id="journal" class="split" aria-label="Game changelog">
   <article class="feature">
    <div class="frame" id="viewer">
-    <video hidden id="film" playsinline preload="none" poster="media/district0.png" aria-label="Deco gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
+    <video hidden id="film" playsinline preload="none" poster="media/district0.png" aria-label="Deco Noire gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
     <button type="button" id="poster" hidden aria-label="Play the 32-second trailer with sound"><img src="media/district0.png" alt="The Detective beneath the clock in Meridian Square"><span><svg><use href="#play"/></svg>Play trailer <small>00:32</small></span></button>
     <video id="preview" hidden playsinline controls preload="none"></video>
     <button id="previewPlay" type="button">
@@ -336,18 +344,18 @@
    <button id="reset" class="quiet" hidden>Start again</button>
   </article>
  </section>
- <section id="about" hidden class="split secondary" aria-label="About Deco">
-  <div class="frame"><img src="media/title.png" alt="Deco — Private Investigations"></div>
+ <section id="about" hidden class="split secondary" aria-label="About Deco Noire">
+  <div class="frame"><img src="media/title.png?v=2" alt="Deco Noire — Private Investigations"></div>
   <article class="file">
    <p class="cap">DGTL Studios · In development</p>
-   <h2>About Deco</h2>
+   <h2>About Deco Noire</h2>
    <p class="copy">It’s always midnight. Skycabs pass the windows of a private investigator’s office. Down at the Brass Rail, a mechanical bartender keeps the glasses cold.</p>
-   <p class="copy">Deco is an isometric detective game built with DGTL. Ride between districts, talk to people and robots, and bring your findings back to the office.</p>
+   <p class="copy">Deco Noire is an isometric detective game built with DGTL. Ride between districts, talk to people and robots, and bring your findings back to the office.</p>
    <p class="copy">This first build includes an optional practice case. Story missions are still in development. You can try the deduction here using scenes from the game.</p>
    <a href="#case" class="bright">Open the case board <svg><use href="#next"/></svg></a>
   </article>
  </section>
 </main>
-<footer class="wrap"><span>DGTL Studios</span><svg><use href="#wings"/></svg><span>Deco · In development</span></footer>
+<footer class="wrap"><span>DGTL Studios</span><svg><use href="#wings"/></svg><span>Deco Noire · In development</span></footer>
 </body>
 </html>
