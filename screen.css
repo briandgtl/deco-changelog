@@ -38,8 +38,8 @@ nav a[aria-current]:before{content:"";width:8px;height:8px;transform:rotate(45de
 .trailers{display:flex;margin-left:auto;gap:8px;white-space:nowrap}
 .trailers svg{width:14px}
 .trailers .bright{padding:0 15px;gap:8px}
-#watch{background:#282828;color:var(--paper)}
-#watch:hover{background:#404040}
+.trailers .bright:not(:last-child){background:#282828;color:var(--paper)}
+.trailers .bright:not(:last-child):hover{background:#404040}
 .ribbon,footer,.cap,.total,.lead small,.meta,.stepper span,#poster small{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.115em}
 .ribbon,footer{justify-content:space-between;color:#bebebe}
 .ribbon{gap:22px;height:77px}
@@ -233,3 +233,17 @@ footer.wrap{margin:54px auto 0;border-top:1px solid var(--rule);padding:22px 0 3
  #voicePanel h2{font-size:26px}
  .links{gap:9px}
 }
+@media(min-width:801px) and (max-width:1150px){
+ .mast{gap:24px}nav{gap:20px}
+}
+@media(min-width:801px) and (max-width:960px){
+ .mast{gap:14px}.brand{width:116px}nav{gap:14px}nav a{font-size:14px}
+ .trailers{gap:6px}.trailers .bright{gap:5px;padding:0 9px;font-size:13px}
+}
+@media(max-width:470px){
+ .mast{column-gap:8px}.brand{width:clamp(82px,calc(52vw - 94px),122px)}
+ .trailers{gap:5px}.trailers .bright{padding:0 8px}
+ .trailers a:not(:last-child) svg{display:none}
+}
+@media(max-width:415px){.trailers svg{display:none}}
+@media(max-width:355px){.trailers .bright{padding:0 6px;font-size:12px}}

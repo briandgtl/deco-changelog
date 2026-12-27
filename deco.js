@@ -15,9 +15,12 @@ const archive = [
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':'')
 const trailer2='dressed-to-the-nines'
+const trailer3='bone-dry-score'
+const trailerLabels={trailer:'Trailer 1',[trailer2]:'Trailer 2',[trailer3]:'Trailer 3'}
 const movieVersions={'smoking-motion':2,[trailer2]:6}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
+  [trailer3]:['bone-dry'],
   [trailer2]:[trailer2],
   'smoking-motion':['lighting','size','plume','flick'],
   'silver-case':['silver-case','lapel','filter'],
@@ -28,7 +31,8 @@ const media = {
   'service-robots':['service','cab-study','porter-study','bar-study']
 }
 const videos = {
-  [trailer2]:[trailer2,'1:00'],
+  [trailer3]:['bone-dry','1:15','bone-dry.vtt'],
+  [trailer2]:[trailer2,'1:00',trailer2+'.vtt?v=3'],
   'smoking-motion':['smoking-motion','0:19'],
   trailer:['deco','0:32'], robots:['rotation','0:09'], chrome:['robots','0:09'],
   detective:['detective','0:13'], smoking:['cigarette','0:13'],
@@ -66,7 +70,7 @@ for(const button of comparisons.children){
   button.onclick=()=>{
     const index=current.views[button.dataset.view]
     navigate(current.id+(index?'/'+(index+1):''))
-    if(button.dataset.view==='movie'||(current.id===trailer2 && button.dataset.view==='preview'))play(preview,$('previewPlay'))
+    if(button.dataset.view==='movie'||(trailerLabels[current.id] && button.dataset.view==='preview'))play(preview,$('previewPlay'))
   }
 }
 let current=items[0], group='All', shown=items, picture=0
@@ -88,8 +92,8 @@ function updateCounter(item){
 }
 function filter(){
   const needle=$('query').value.trim().toLowerCase()
-  shown=items.filter(i=>(group==='All'||group===i.group||(group==='Reel'&&i.id===trailer2)) &&
-    [i.title,i.group,i.text,i.id,i.date||'0.1.0',clip(i)?'video preview':'',i.id==='trailer'?'gameplay trailer 1':''].join(' ').toLowerCase().includes(needle))
+  shown=items.filter(i=>(group==='All'||group===i.group||(group==='Reel'&&trailerLabels[i.id])) &&
+    [i.title,i.group,i.text,i.id,i.date||'0.1.0',clip(i)?'video preview':'',trailerLabels[i.id]?'gameplay '+trailerLabels[i.id]:''].join(' ').toLowerCase().includes(needle))
   $('total').textContent=shown.length+' '+(shown.length===1?'entry':'entries')
   updateCounter(current)
   $('entries').replaceChildren()
@@ -98,7 +102,7 @@ function filter(){
     a.href='#'+item.id
     a.className='entry'
     const movie=clip(item)
-    const meta=item.id===trailer2?'Trailer 2 · '+movie[1] : item.id==='trailer'?'Trailer 1 · '+movie[1] :
+    const meta=trailerLabels[item.id]?trailerLabels[item.id]+' · '+movie[1] :
       item.views?.movie!==undefined ? item.group+' · Before & after' :
       movie ? item.group+' · Video · '+movie[1] :
       item.group+' · '+(item.pictures.length===1?'Update':item.pictures.length+' stills')
@@ -145,7 +149,7 @@ function select(item,n){
   comparisons.hidden=item.views?.before===undefined && item.views?.movie===undefined
   for(const button of comparisons.children){
     const index=item.views?.[button.dataset.view]
-    if(button.dataset.view==='preview')button.textContent=item.id===trailer2?'Trailer 2':'Preview'
+    if(button.dataset.view==='preview')button.textContent=trailerLabels[item.id]||'Preview'
     button.hidden=index===undefined
     button.setAttribute('aria-pressed',String(index===picture))
   }
@@ -159,9 +163,9 @@ function select(item,n){
   if(video===preview){
     if(preview.getAttribute('src')!==url){
       preview.replaceChildren()
-      if(item.id===trailer2){
+      if(movie[2]){
         const track=document.createElement('track')
-        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+trailer2+'.vtt?v=3'})
+        Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+movie[2]})
         preview.append(track)
       }
       preview.poster=path(item.cover)
@@ -171,7 +175,7 @@ function select(item,n){
     preview.loop=rotation
     preview.muted=rotation
     $('previewPlay').querySelector('img').src=path(item.cover)
-    $('playLabel').textContent=sideBySide?'Play comparison':rotation?'Play 360°':[trailer2,'smoking-motion'].includes(item.id)?'Play with sound':'Play preview'
+    $('playLabel').textContent=sideBySide?'Play comparison':rotation?'Play 360°':(trailerLabels[item.id]||item.id==='smoking-motion')?'Play with sound':'Play preview'
     $('runtime').hidden=!movie[1]
     $('runtime').textContent=movie[1]
   }
@@ -189,7 +193,7 @@ function select(item,n){
     $('openimage').href=url
   }
   $('headline').textContent=item.title
-  $('label').textContent=trailer||(item.id===trailer2 && movie)?'Gameplay trailer':item.group+(movie?' · Video':item.pictures.length>1?' · Stills':' · Update')
+  $('label').textContent=trailerLabels[item.id]&&movie?'Gameplay trailer':item.group+(movie?' · Video':item.pictures.length>1?' · Stills':' · Update')
   $('summary').textContent=item.text
   $('original').href=url
   $('original').firstElementChild.textContent=video?'Open video':'Open full image'
