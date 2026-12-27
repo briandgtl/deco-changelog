@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>Deco Noire — Game Changelog · DGTL Studios</title>
-<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the trailer, hear Deco Noire’s jazz soundtrack and robot voices, or try a deduction at the case board.">
+<meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch both trailers, hear Deco Noire’s jazz soundtrack and robot voices, or try a deduction at the case board.">
 <meta property="og:title" content="Deco Noire · Development journal">
 <meta property="og:description" content="See the latest changes in Deco Noire, watch gameplay and try a case at the detective’s desk.">
 <meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png?v=2">
@@ -14,10 +14,18 @@
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css?v=7">
+<link rel="stylesheet" href="screen.css?v=8">
 <script src="sound.js?v=3" defer></script>
 <script type="application/json" id="patches">
 [
+  {
+    "id": "dressed-to-the-nines",
+    "group": "Gameplay",
+    "date": "2026-12-27",
+    "title": "Dressed to the Nines",
+    "text": "Trailer 2 opens with a lighter snapping shut in the rain. Follow Detective from the patched coats of Cinder Street to the beads and satin of the Nine Casino. Three robots run blackjack, roulette and slots. Listen for the last reel clicking into place over the jazz of After Hours. The Before and After shots show the diner patron’s new coat and portrait. You can still watch After Hours as Trailer 1.",
+    "media": "pair"
+  },
   {
     "id": "quieter-rain",
     "group": "World",
@@ -25,14 +33,6 @@
     "title": "Quieter rain",
     "text": "Rain on the streets and against the windows is 15% quieter in the game and in the Dressed to the Nines trailer. The same number of drops falls, and the wind, traffic, footsteps and music keep their levels.",
     "media": "audio"
-  },
-  {
-    "id": "dressed-to-the-nines",
-    "group": "Gameplay",
-    "date": "2026-12-27",
-    "title": "Dressed to the Nines",
-    "text": "The new one-minute gameplay trailer follows Detective from Cinder Street to the Nine Casino. Look for patched coats in the rain and beads and satin on the terraces. Inside the Nine, three robot dealers run blackjack, roulette and slots. Listen for cards sliding across the felt and the last reel clicking into place over After Hours. These two views outside the diner show how the street clothes and portrait changed between trailer builds.",
-    "media": "pair"
   },
   {
     "id": "street-wardrobe",
@@ -284,7 +284,7 @@
   }
 ]
 </script>
-<script src="deco.js?v=7" defer></script>
+<script src="deco.js?v=8" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -308,7 +308,10 @@
    <a href="#case" id="casenav">Case board</a>
    <a href="#about" id="aboutnav">About</a>
   </nav>
-  <a href="#trailer" id="watch" class="bright"><svg><use href="#play"/></svg>Watch trailer</a>
+  <div class="trailers" role="group" aria-label="Gameplay trailers">
+   <a href="#trailer" id="watch" class="bright" aria-label="Play Trailer 1 · After Hours"><svg aria-hidden="true"><use href="#play"/></svg>Trailer 1</a>
+   <a href="#dressed-to-the-nines" class="bright" aria-label="Play Trailer 2 · Dressed to the Nines"><svg aria-hidden="true"><use href="#play"/></svg>Trailer 2</a>
+  </div>
  </div>
 </header>
 <main class="wrap">
@@ -358,7 +361,7 @@
    <label class="find"><svg><use href="#search-icon"/></svg><input id="query" type="search" placeholder="Search changes" aria-label="Search changes"></label>
    <div class="filters" aria-label="Filter previews" role="group"></div>
    <div id="entries" class="entries" aria-label="Preview list"></div>
-   <noscript><a href="media/deco.mp4">Watch the original trailer</a>. Enable JavaScript to explore the gallery and case board.</noscript>
+   <noscript><a href="media/deco.mp4">Trailer 1 · After Hours</a> · <a href="media/dressed-to-the-nines.mp4">Trailer 2 · Dressed to the Nines</a>. Enable JavaScript to explore the gallery and case board.</noscript>
   </aside>
  </section>
  <section id="listening" hidden aria-label="Original soundtrack and dialogue">
