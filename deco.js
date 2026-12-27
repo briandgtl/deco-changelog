@@ -15,6 +15,7 @@ const archive = [
 const $=id=>document.getElementById(id)
 const path=key=>'media/'+key+'.png'+(key==='title'?'?v=2':'')
 const trailer2='dressed-to-the-nines'
+const movieVersions={'smoking-motion':2,[trailer2]:3}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   [trailer2]:[trailer2],
@@ -153,7 +154,8 @@ function select(item,n){
   const video=trailer?film:movie?preview:null
   $('poster').hidden=!trailer
   $('previewPlay').hidden=video!==preview
-  const url=movie?'media/'+movie[0]+'.mp4'+(['smoking-motion',trailer2].includes(movie[0])?'?v=2':''):path(item.pictures[picture])
+  const version=movie && movieVersions[movie[0]]
+  const url=movie?'media/'+movie[0]+'.mp4'+(version?'?v='+version:''):path(item.pictures[picture])
   if(video===preview){
     if(preview.getAttribute('src')!==url){
       preview.replaceChildren()
