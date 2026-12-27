@@ -153,7 +153,7 @@ function select(item,n){
   const video=trailer?film:movie?preview:null
   $('poster').hidden=!trailer
   $('previewPlay').hidden=video!==preview
-  const url=movie?'media/'+movie[0]+'.mp4'+(movie[0]==='smoking-motion'?'?v=2':''):path(item.pictures[picture])
+  const url=movie?'media/'+movie[0]+'.mp4'+(['smoking-motion',trailer2].includes(movie[0])?'?v=2':''):path(item.pictures[picture])
   if(video===preview){
     if(preview.getAttribute('src')!==url){
       preview.replaceChildren()
