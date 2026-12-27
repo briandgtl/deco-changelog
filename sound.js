@@ -6,10 +6,10 @@ const soundtrack=(()=>{
   const num=i=>String(i+1).padStart(2,'0')
   const icon=key=>'<svg aria-hidden="true"><use href="#'+key+'"/></svg>'
   const tracks=[
-    ['Behind the Blinds','PI’s office','office',0],
-    ['Skycab Nocturne','Meridian Square & Pier Nine','district0',110.2],
+    ['Behind the Blinds','Cinder Street & PI’s office','office',0],
+    ['Skycab Nocturne','Pier Nine','district1',110.2],
     ['Late Edition','Press Row','district3',249.542875],
-    ['Brass Rail','The Brass Rail','district2',311.742875],
+    ['Brass Rail','Meridian Square','district0',311.742875],
     ['Case Closed','Case board','evidence',377.942875]
   ]
   const end=399.872875
