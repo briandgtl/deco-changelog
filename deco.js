@@ -30,12 +30,39 @@ const videos = {
   detective:['detective','0:13'], smoking:['cigarette','0:13'],
   'street-robots':['street','0:26'], 'service-robots':['service','0:17']
 }
-const patches=JSON.parse($('patches').textContent).map(note=>{
-  const pictures=Object.hasOwn(media,note.id)?media[note.id]:['title']
-  return {...note,cover:pictures[0],pictures}
-})
-const items=[...patches,...archive]
+function withViews(note,stills,comparisonId=note.id){
+  const pictures=[...stills]
+  const views={}
+  if(pictures.length)views.preview=0
+  if(['pair','both'].includes(note.media)){
+    for(const side of ['before','after']){
+      views[side]=pictures.length
+      pictures.push('compare/'+comparisonId+'-'+side)
+    }
+  }
+  if(['video','both'].includes(note.media)){
+    views.movie=pictures.length
+    pictures.push('compare/'+comparisonId)
+  }
+  if(!pictures.length)pictures.push('title')
+  const cover=views.movie===0?'title':pictures[0]
+  return {...note,cover,pictures,views}
+}
+const patches=JSON.parse($('patches').textContent).map(note=>
+  withViews(note,Object.hasOwn(media,note.id)?media[note.id]:[]))
+const items=[...patches,...archive.map(item=>{
+  if(!['chrome','robots'].includes(item.id))return item
+  return withViews({...item,media:'pair'},item.pictures,item.id==='robots'?'service-robots':'chrome')
+})]
 const clip=item=>Object.hasOwn(videos,item.id)?videos[item.id]:null
+const comparisons=$('comparison')
+for(const button of comparisons.children){
+  button.onclick=()=>{
+    const index=current.views[button.dataset.view]
+    navigate(current.id+(index?'/'+(index+1):''))
+    if(button.dataset.view==='movie')play(preview,$('previewPlay'))
+  }
+}
 let current=items[0], group='All', shown=items, picture=0
 const film=$('film')
 const preview=$('preview')
@@ -65,7 +92,8 @@ function filter(){
     a.href='#'+item.id
     a.className='entry'
     const movie=clip(item)
-    const meta=movie ? item.group+' · Video · '+movie[1] :
+    const meta=item.views?.movie===0 ? item.group+' · Before & after' :
+      movie ? item.group+' · Video · '+movie[1] :
       item.group+' · '+(item.pictures.length===1?'Update':item.pictures.length+' stills')
     a.innerHTML='<img alt="" loading="lazy"><span><span class="meta"></span><strong></strong></span><svg><use href="#next"/></svg>'
     a.querySelector('img').src=path(item.cover)
@@ -105,23 +133,31 @@ function select(item,n){
   }
   current=item
   picture=Math.max(0,Math.min(n||0,item.pictures.length-1))
-  const movie=picture===0 && clip(item)
+  const sideBySide=item.views?.movie===picture
+  const movie=sideBySide?[item.pictures[picture],'']:picture===0 && clip(item)
+  comparisons.hidden=item.views?.before===undefined && item.views?.movie===undefined
+  for(const button of comparisons.children){
+    const index=item.views?.[button.dataset.view]
+    button.hidden=index===undefined
+    button.setAttribute('aria-pressed',String(index===picture))
+  }
   const trailer=item.id==='trailer'
   const rotation=['robots','chrome'].includes(item.id)
   const video=trailer?film:movie?preview:null
   $('poster').hidden=!trailer
   $('previewPlay').hidden=video!==preview
-  const url=movie?'media/'+movie[0]+'.mp4':path(item.pictures[picture])
+  const url=movie?'media/'+movie[0]+'.mp4'+(movie[0]==='smoking-motion'?'?v=2':''):path(item.pictures[picture])
   if(video===preview){
     if(preview.getAttribute('src')!==url){
       preview.poster=path(item.cover)
       preview.src=url
     }
-    preview.setAttribute('aria-label',item.title)
+    preview.setAttribute('aria-label',item.title+(sideBySide?' · Before and after':''))
     preview.loop=rotation
     preview.muted=rotation
     $('previewPlay').querySelector('img').src=path(item.cover)
-    $('playLabel').textContent=rotation?'Play 360°':'Play preview'
+    $('playLabel').textContent=sideBySide?'Play comparison':rotation?'Play 360°':item.id==='smoking-motion'?'Play with sound':'Play preview'
+    $('runtime').hidden=!movie[1]
     $('runtime').textContent=movie[1]
   }
   const cast=rotation || item.id==='service-robots'
@@ -134,7 +170,7 @@ function select(item,n){
   $('edition').textContent=item.date?'Development update':rotation?'Cast gallery':'Version 0.1.0'
   if(!video){
     $('still').src=url
-    $('still').alt=item.title+' · '+item.pictures[picture]
+    $('still').alt=item.title+' · '+(item.views?.before===picture?'Before':item.views?.after===picture?'After':item.pictures[picture])
     $('openimage').href=url
   }
   $('headline').textContent=item.title

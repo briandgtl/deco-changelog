@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css?v=4">
+<link rel="stylesheet" href="screen.css?v=6">
 <script src="sound.js?v=3" defer></script>
 <script type="application/json" id="patches">
 [
@@ -23,53 +23,60 @@
     "group": "Gameplay",
     "date": "2026-12-26",
     "title": "A more relaxed draw",
-    "text": "Detective pulls his lapel aside with one hand and slips the silver case out with the other. The cigarettes are 15% smaller. He dips his head to the flame, takes a long first draw and turns away to exhale. A shorter second draw ends with a quick flick of the wrist."
+    "text": "Listen for the rustle of the coat, the silver case snapping shut and the rasp of the lighter. The cigarettes are 15% smaller. Watch Detective dip his head to the flame, then turn away to exhale. Compare the two takes side by side to see how his hands and shoulders move.",
+    "media": "both"
   },
   {
     "id": "silver-case",
     "group": "Gameplay",
     "date": "2026-12-26",
     "title": "The silver cigarette case",
-    "text": "Press C and Detective reaches inside his coat for a silver case. He flips it open, takes one cigarette and strikes his lighter. The tip glows when the flame touches it. Press C again to cancel before he lights up or flick it away early once it’s lit."
+    "text": "Press C and Detective reaches inside his coat for a silver case. He flips it open, takes one cigarette and strikes his lighter. The tip glows when the flame touches it. Press C again to cancel before he lights up or flick it away early once it’s lit.",
+    "media": "pair"
   },
   {
     "id": "detective",
     "group": "Cast",
     "date": "2026-12-26",
     "title": "Detective’s new model",
-    "text": "A lower fedora shades Detective’s eyes. His sleeves taper into buttoned cuffs, with creases where his elbows bend. Watch the wind catch the hem of his trench and send the lighter tie off in its own direction."
+    "text": "A lower fedora shades Detective’s eyes. His sleeves taper into buttoned cuffs, with creases where his elbows bend. Watch the wind catch the hem of his trench and send the lighter tie off in its own direction.",
+    "media": "pair"
   },
   {
     "id": "tailoring",
     "group": "Cast",
     "date": "2026-12-26",
     "title": "Earlier coat and hat",
-    "text": "In the first fitting, a smaller fedora and a belted trench gave Detective a new silhouette. The tan coat reads as pale gray against his dark suit. The hem trails behind his stride and settles when he stops indoors."
+    "text": "In the first fitting, a smaller fedora and a belted trench gave Detective a new silhouette. The tan coat reads as pale gray against his dark suit. The hem trails behind his stride and settles when he stops indoors.",
+    "media": "pair"
   },
   {
     "id": "smoking",
     "group": "Gameplay",
     "date": "2026-12-26",
     "title": "Detective’s cigarette",
-    "text": "Press C to take two draws. The ember brightens as Detective breathes in. A thin wisp rises from the tip while a larger cloud rolls out of his mouth. Press C again to flick the cigarette away early."
+    "text": "Press C to take two draws. The ember brightens as Detective breathes in. A thin wisp rises from the tip while a larger cloud rolls out of his mouth. Press C again to flick the cigarette away early.",
+    "media": "pair"
   },
   {
     "id": "street-robots",
     "group": "Cast",
     "date": "2026-12-26",
     "title": "Five new faces in the rain",
-    "text": "A police officer salutes at the Rialto. A firefighter lifts a nozzle at Pier Nine. Meet the paramedic outside the Orpheum, the news vendor on Press Row and the watchmaker by the diner. Press E to hear each robot’s synth voice."
+    "text": "A police officer salutes at the Rialto. A firefighter lifts a nozzle at Pier Nine. Meet the paramedic outside the Orpheum, the news vendor on Press Row and the watchmaker by the diner. Press E to hear each robot’s synth voice.",
+    "media": "pair"
   },
   {
     "id": "service-robots",
     "group": "Cast",
     "date": "2026-12-26",
     "title": "Art Deco service robots",
-    "text": "The skycab driver waves under a domed helmet. At Pier Nine, the porter raises a signal lamp beneath a fan of polished metal. The bartender bows and offers a drink. Watch their grilles move in time with their voices."
+    "text": "The skycab driver waves under a domed helmet. At Pier Nine, the porter raises a signal lamp beneath a fan of polished metal. The bartender bows and offers a drink. Watch their grilles move in time with their voices.",
+    "media": "pair"
   }
 ]
 </script>
-<script src="deco.js?v=5" defer></script>
+<script src="deco.js?v=6" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -113,6 +120,12 @@
      <span class="bright"><svg><use href="#play"/></svg><span id="playLabel">Play preview</span><small id="runtime">0:13</small></span>
     </button>
     <a id="openimage" target="_blank" rel="noopener" hidden><img id="still" alt=""></a>
+   </div>
+   <div id="comparison" role="group" aria-label="Compare this change" hidden>
+    <button type="button" data-view="preview">Preview</button>
+    <button type="button" data-view="before">Before</button>
+    <button type="button" data-view="after">After</button>
+    <button type="button" data-view="movie"><svg aria-hidden="true"><use href="#play"/></svg>Side by side</button>
    </div>
    <div class="feature-info">
     <div class="row"><p class="cap" id="label">Cast · Video</p>
