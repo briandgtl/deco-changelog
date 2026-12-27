@@ -6,17 +6,56 @@
 <meta name="theme-color" content="#090909">
 <title>Deco — Game Changelog · DGTL Studios</title>
 <meta name="description" content="A private eye in a city of flying cabs and endless rain. Watch the trailer, hear Deco’s jazz soundtrack and robot voices, or try a deduction at the case board.">
-<meta property="og:title" content="Deco · After Hours">
-<meta property="og:description" content="A midnight shift in the city. Watch the 32-second gameplay reel and try a case at the detective’s desk.">
+<meta property="og:title" content="Deco · Development journal">
+<meta property="og:description" content="See the latest changes in Deco, watch gameplay and try a case at the detective’s desk.">
 <meta property="og:image" content="https://briandgtl.github.io/deco-changelog/media/title.png">
 <meta property="og:type" content="website">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="screen.css?v=3">
+<link rel="stylesheet" href="screen.css?v=4">
 <script src="sound.js?v=3" defer></script>
-<script src="deco.js?v=3" defer></script>
+<script type="application/json" id="patches">
+[
+  {
+    "id": "detective",
+    "group": "Cast",
+    "date": "2026-12-26",
+    "title": "Detective’s new model",
+    "text": "A lower fedora shades Detective’s eyes. His sleeves taper into buttoned cuffs, with creases where his elbows bend. Watch the wind catch the hem of his trench and send the lighter tie off in its own direction."
+  },
+  {
+    "id": "tailoring",
+    "group": "Cast",
+    "date": "2026-12-26",
+    "title": "Earlier coat and hat",
+    "text": "In the first fitting, a smaller fedora and a belted trench gave Detective a new silhouette. The tan coat reads as pale gray against his dark suit. The hem trails behind his stride and settles when he stops indoors."
+  },
+  {
+    "id": "smoking",
+    "group": "Gameplay",
+    "date": "2026-12-26",
+    "title": "Detective’s cigarette",
+    "text": "Press C to take two draws. The ember brightens as Detective breathes in. A thin wisp rises from the tip while a larger cloud rolls out of his mouth. Press C again to flick the cigarette away early."
+  },
+  {
+    "id": "street-robots",
+    "group": "Cast",
+    "date": "2026-12-26",
+    "title": "Five new faces in the rain",
+    "text": "A police officer salutes at the Rialto. A firefighter lifts a nozzle at Pier Nine. Meet the paramedic outside the Orpheum, the news vendor on Press Row and the watchmaker by the diner. Press E to hear each robot’s synth voice."
+  },
+  {
+    "id": "service-robots",
+    "group": "Cast",
+    "date": "2026-12-26",
+    "title": "Art Deco service robots",
+    "text": "The skycab driver waves under a domed helmet. At Pier Nine, the porter raises a signal lamp beneath a fan of polished metal. The bartender bows and offers a drink. Watch their grilles move in time with their voices."
+  }
+]
+</script>
+<script src="deco.js?v=4" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -33,9 +72,9 @@
 </svg>
 <header>
  <div class="wrap mast">
-  <a href="#trailer" class="brand" aria-label="Deco home"><img src="media/title.png" alt="Deco" width="1920" height="1080"></a>
+  <a href="#latest" class="brand" aria-label="Deco home"><img src="media/title.png" alt="Deco" width="1920" height="1080"></a>
   <nav aria-label="Main navigation">
-   <a href="#trailer" id="lognav" aria-current="page">Changelog</a>
+   <a href="#latest" id="lognav" aria-current="page">Changelog</a>
    <a href="#soundtrack" id="soundnav">Soundtrack</a>
    <a href="#case" id="casenav">Case board</a>
    <a href="#about" id="aboutnav">About</a>
@@ -45,34 +84,34 @@
 </header>
 <main class="wrap">
  <div id="release" class="ribbon">
-  <span><b class="spark"></b> Version 0.1.0</span>
+  <span><b class="spark"></b><span id="edition">Development update</span></span>
   <div class="ornament"><svg><use href="#wings"/></svg></div>
   <time datetime="2026-12-26">26 Dec 2026</time>
  </div>
  <section id="journal" class="split" aria-label="Game changelog">
   <article class="feature">
    <div class="frame" id="viewer">
-    <video id="film" playsinline preload="metadata" poster="media/district0.png" aria-label="Deco gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
+    <video hidden id="film" playsinline preload="none" poster="media/district0.png" aria-label="Deco gameplay trailer, 32 seconds" controls src="media/deco.mp4"><track default kind="captions" srclang="en" label="English" src="captions.vtt"></video>
     <button type="button" id="poster" hidden aria-label="Play the 32-second trailer with sound"><img src="media/district0.png" alt="The Detective beneath the clock in Meridian Square"><span><svg><use href="#play"/></svg>Play trailer <small>00:32</small></span></button>
-    <video hidden id="turntable" playsinline muted loop controls preload="none" poster="media/robots.png" src="media/robots.mp4" aria-label="Silent 360° view of the cab driver, porter and bartender"></video>
-    <button hidden id="spin" type="button" aria-label="Play the nine-second robot rotation">
-     <img src="media/robots.png" alt="The cab driver, pier porter and bartender on three Art Deco plinths">
-     <span class="bright"><svg><use href="#play"/></svg>Play 360°</span>
+    <video id="preview" hidden playsinline controls preload="none"></video>
+    <button id="previewPlay" type="button">
+     <img src="media/detective.png" alt="">
+     <span class="bright"><svg><use href="#play"/></svg><span id="playLabel">Play preview</span><small id="runtime">0:13</small></span>
     </button>
     <a id="openimage" target="_blank" rel="noopener" hidden><img id="still" alt=""></a>
    </div>
    <div class="feature-info">
-    <div class="row"><p class="cap" id="label">Gameplay trailer</p>
+    <div class="row"><p class="cap" id="label">Cast · Video</p>
      <div class="stepper">
       <button id="previous" aria-label="Previous preview"><svg><use href="#back"/></svg></button>
       <span id="counter"></span>
       <button id="following" aria-label="Next preview"><svg><use href="#next"/></svg></button>
      </div>
     </div>
-    <h1 id="headline">After Hours</h1>
-    <p id="summary" class="copy">Leave the PI’s office in a flying cab. Follow Detective through four districts, question a passerby and meet the robot behind the bar.</p>
+    <h1 id="headline">Detective’s new model</h1>
+    <p id="summary" class="copy">Watch the wind catch Detective’s coat in Meridian Square.</p>
     <div class="links">
-     <a id="original" href="media/deco.mp4" target="_blank" rel="noopener"><span>Open video</span><svg><use href="#out"/></svg></a>
+     <a id="original" href="media/detective.mp4" target="_blank" rel="noopener"><span>Open video</span><svg><use href="#out"/></svg></a>
      <a href="#soundtrack" id="hear"><svg><use href="#play"/></svg>Listen to OST</a>
      <a href="#voices" id="hearCast" hidden><svg><use href="#play"/></svg>Hear the robots</a>
      <button id="share"><svg><use href="#link"/></svg><span>Copy link</span></button>
@@ -80,11 +119,11 @@
    </div>
   </article>
   <aside class="library" aria-label="Release history">
-   <div class="row"><h2>History</h2><span class="total" id="total"></span></div>
+   <div class="row"><h2>Changelog</h2><span class="total" id="total"></span></div>
    <label class="find"><svg><use href="#search-icon"/></svg><input id="query" type="search" placeholder="Search changes" aria-label="Search changes"></label>
    <div class="filters" aria-label="Filter previews" role="group"></div>
    <div id="entries" class="entries" aria-label="Preview list"></div>
-   <noscript>Play the trailer above. Enable JavaScript to explore the gallery and case board.</noscript>
+   <noscript><a href="media/deco.mp4">Watch the original trailer</a>. Enable JavaScript to explore the gallery and case board.</noscript>
   </aside>
  </section>
  <section id="listening" hidden aria-label="Original soundtrack and dialogue">
@@ -170,6 +209,6 @@
   </article>
  </section>
 </main>
-<footer class="wrap"><span>DGTL Studios</span><svg><use href="#wings"/></svg><span>Deco · 0.1.0</span></footer>
+<footer class="wrap"><span>DGTL Studios</span><svg><use href="#wings"/></svg><span>Deco · In development</span></footer>
 </body>
 </html>
