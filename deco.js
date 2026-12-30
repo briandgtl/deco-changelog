@@ -13,11 +13,11 @@ const archive = [
   ['art','Gameplay','Light, type and sound','title','The opening title and street signs share the geometry of Art Deco lettering. Dialogue uses pixel portraits and a custom bitmap alphabet in the lower third. You can adjust jazz, rain and neon flicker in the game.','menu']
 ].map(([id,group,title,cover,text,...extra])=>({id,group,title,cover,text,pictures:[cover,...extra]}))
 const $=id=>document.getElementById(id)
-const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':key==='bone-dry'?'?v=2':'')
+const path=key=>'media/'+key+'.png'+(key==='title'?'?v=3':key==='bone-dry'?'?v=3':'')
 const trailerLabels=Object.fromEntries([...document.querySelectorAll('.trailers a')].map(link=>[link.hash.slice(1),link.textContent.trim()]))
-const movieVersions={'smoking-motion':2,'dressed-to-the-nines':6,'bone-dry':17}
+const movieVersions={'smoking-motion':2,'dressed-to-the-nines':6,'bone-dry':18}
 const trailerTimes={'dressed-to-the-nines':'1:00','bone-dry':'1:52'}
-const captionVersions={'dressed-to-the-nines':3,'bone-dry':10}
+const captionVersions={'dressed-to-the-nines':3,'bone-dry':11}
 // Media is reviewed in this checkout. Text-only notes also work on their own.
 const media = {
   'smoking-motion':['lighting','size','plume','flick'],
